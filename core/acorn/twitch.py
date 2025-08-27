@@ -38,5 +38,7 @@ class TwitchAcorn(Acorn):
             result = await ctx.bot._http.get_channel_schedule(broadcaster_id=channel_id[0].id)
         except HTTPException:
             return Result(ECODE.OK, f"#{channel} does not have a schedule at the moment")
+        if len(result['data']['segments']) == 0:
+            return Result(ECODE.OK, f"#{channel} does not have a schedule at the moment")
         stream = result['data']['segments'][0]
         return Result(ECODE.OK, f"#{channel}'s next stream is in {strfdelta(dt.datetime.fromisoformat(stream['start_time']) - dt.datetime.now(tz=dt.timezone.utc))} ({stream['start_time']}): {stream['title']}")
