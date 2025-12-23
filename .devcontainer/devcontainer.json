@@ -9,11 +9,14 @@
     "customizations": {
 		"vscode": {
 			"extensions": [
+				"gruntfuggly.todo-tree",
+				"lmcarreiro.vscode-smart-column-indenter",
+				"ms-azuretools.vscode-containers",
+				"ms-azuretools.vscode-docker",
 				"ms-python.debugpy",
 				"ms-python.python",
 				"ms-python.vscode-pylance",
 				"ms-python.vscode-python-envs",
-				"lmcarreiro.vscode-smart-column-indenter",
 				"njpwerner.autodocstring"
 			],
 			"settings": {
